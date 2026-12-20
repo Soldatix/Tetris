@@ -51,6 +51,19 @@ const PWA_TEXT = {
     dismissed: "Installazione annullata. Puoi continuare a giocare nel browser.",
     unavailable: "La finestra automatica di installazione non è disponibile al momento. Puoi installare anche dal menu del browser."
   },
+  fr: {
+    title: "Installer Modern Tetris",
+    text: "Installez l’application pour jouer dans une fenêtre indépendante.",
+    install: "Installer l’application",
+    continue: "Continuer dans le navigateur",
+    waiting: "Vérification de la disponibilité de l’installation…",
+    ready: "Le jeu est prêt à être installé.",
+    installing: "Ouverture de la fenêtre d’installation…",
+    installed: "Modern Tetris est installé.",
+    installedButton: "Installé",
+    dismissed: "Installation annulée. Vous pouvez continuer à jouer dans le navigateur.",
+    unavailable: "L’installation automatique est indisponible. Essayez le menu de votre navigateur."
+  },
   es: {
     title: "Instalar Tetris Moderno",
     text: "Instala la Web App para acceder rápidamente en una ventana de juego independiente.",

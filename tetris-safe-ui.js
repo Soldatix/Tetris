@@ -6,6 +6,7 @@ const THEME_LABELS = {
   hr: { system: "Tema sustava", light: "Svijetla tema", dark: "Tamna tema" },
   de: { system: "Systemdesign", light: "Helles Design", dark: "Dunkles Design" },
   it: { system: "Tema di sistema", light: "Tema chiaro", dark: "Tema scuro" },
+  fr: { system: "Thème du système", light: "Thème clair", dark: "Thème sombre" },
   es: { system: "Tema del sistema", light: "Tema claro", dark: "Tema oscuro" }
 };
 
@@ -247,7 +248,17 @@ function ensureHeaderLanguageMenu() {
   if (!select || !window.AppsGamesLanguageMenu) return;
 
   select.setAttribute("data-ag-language-menu", "");
-  select.setAttribute("aria-label", "Language");
+  const lang = select.value || "en";
+  if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
+  select.setAttribute("aria-label", lang === "fr" ? "Langue" : "Language");
+  const ad = document.getElementById("tetris-ad-area");
+  const adText = lang === "fr" ? "Publicité" : "Advertisement";
+  ad?.setAttribute("aria-label", adText);
+  document.querySelectorAll(".tetris-ad-label").forEach(el => {
+    if (el.textContent !== adText) el.textContent = adText;
+  });
+  document.getElementById("tetris-privacy-footer")?.setAttribute("aria-label",
+    lang === "fr" ? "Choix de confidentialité" : "Privacy choices");
 
   const existingMenu = select.nextElementSibling?.classList.contains(
     "ag-language-menu"

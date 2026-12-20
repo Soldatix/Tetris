@@ -440,3 +440,65 @@ html[data-ag-theme="light"] .web-install-secondary { background: #eef2f7; color:
     flex-basis: 100%;
   }
 }
+
+/* Support is shown above the game's existing header and playfield. */
+#info-donations-modal {
+  margin: auto;
+  width: min(26rem, calc(100% - 2rem));
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 0;
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 90px #02061780;
+}
+#info-donations-modal::backdrop {background: #020617c9; backdrop-filter: blur(5px)}
+.support-content {display: grid; gap: 1.1rem; padding: clamp(1rem,5vw,1.6rem); line-height:1.5}
+.support-heading,.support-links {display:flex; gap:.75rem; align-items:center; justify-content:space-between}
+.support-heading h2 {font-weight:800; font-size:1.35rem}
+.support-links {font-size:.875rem; flex-wrap:wrap}
+.support-links a {color:#67e8f9; text-decoration:underline; text-underline-offset:.2em}
+#close-info-modal-btn {font-size:1.5rem; width:44px; height:44px}
+#info-donations-modal button {cursor:pointer}
+#close-info-modal-footer-btn {justify-self:end; border:1px solid #64748b; padding:.5rem 1rem; border-radius:.75rem}
+#donate-link,#home-donate-btn {
+  display:flex; align-items:center; justify-content:center; gap:.5rem; border-radius:.8rem;
+  background:linear-gradient(100deg,#f9a8d4,#fda4af); color:#310d23; font-size:.9rem;
+  font-weight:800; padding:.7rem 1rem; text-align:center; min-height:44px; cursor:pointer;
+}
+#home-donate-btn {width:100%; margin-top:.75rem}
+#donate-link:hover,#home-donate-btn:hover {filter:brightness(1.08)}
+#home-donate-btn:focus-visible,#info-donations-modal :focus-visible {outline:3px solid #06b6d4; outline-offset:2px}
+html[data-ag-theme="light"] #info-donations-modal {background:white;color:#0f172a}
+html[data-ag-theme="light"] .support-links a {color:#075985}
+#modern-tetris-app:has(#instructions-modal,#leaderboard-modal,#settings-modal) #app-header {z-index:1!important}
+#app-header .ag-language-options {max-height: min(60dvh, 22rem);overflow-y:auto}
+/* Keep the six-language selector clear of the theme control in the scrolling game header. */
+#app-header .ag-language-menu,#header-theme-menu {flex:0 0 auto}
+html.tetris-game-active #app-header .ag-language-options,
+html.tetris-game-active #app-header .ag-theme-options {
+  position:fixed!important;
+  inset:3.6rem 1rem auto auto!important;
+  max-height:calc(100dvh - 5rem);
+  overflow:auto;
+}
+html.tetris-game-active #app-header {backdrop-filter:none!important; -webkit-backdrop-filter:none!important}
+html[data-ag-theme="light"] #mobile-touch-controls button {color:#182539!important}
+@media(max-width:590px) {
+  #app-header .ag-language-button {min-width:0!important;width:auto!important}
+  #app-header .ag-language-name {display:none}
+  #app-header .ag-language-option .ag-language-name {display:inline}
+}
+
+html.tetris-game-active #app-header .ag-language-button {
+  padding-right:28px!important;
+}
+@media(max-width:400px){
+  #home-open-leaderboard-btn,#home-open-instructions-btn,#home-open-info-btn {
+    padding-inline:3px;
+    gap:3px;
+  }
+  :is(#home-open-leaderboard-btn,#home-open-instructions-btn,#home-open-info-btn) svg {flex-shrink:0}
+}

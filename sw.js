@@ -1,4 +1,4 @@
-const CACHE_NAME = "modern-tetris-2026-11-26-seo-offline-v9";
+const CACHE_NAME = "modern-tetris-2026-12-20-fr-donate-v10";
 const APP_ENTRY = new URL('./', self.location.href).href;
 const APP_PATH = new URL(APP_ENTRY).pathname;
 const LEGACY_PATH = new URL('index.html', APP_ENTRY).pathname;

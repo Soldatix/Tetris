@@ -1,17 +1,19 @@
 (() => {
   'use strict';
 
-  const VERSION = '1.0.0-tetris.1';
+  const VERSION = '1.0.0-tetris.2';
   const SELECTOR = 'select[data-ag-language-menu], select#languageSelect';
   const LANGUAGES = [
     { value: 'en', code: 'EN', name: 'English' },
     { value: 'hr', code: 'HR', name: 'Hrvatski' },
     { value: 'de', code: 'DE', name: 'Deutsch' },
     { value: 'it', code: 'IT', name: 'Italiano' },
-    { value: 'es', code: 'ES', name: 'Español' }
+    { value: 'es', code: 'ES', name: 'Español' },
+    { value: 'fr', code: 'FR', name: 'Français' }
   ];
 
   const FLAGS = {
+    fr: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#002395"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>',
     en: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></svg>',
     hr: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="6.667" fill="#ff0000"/><rect y="6.667" width="30" height="6.666" fill="#fff"/><rect y="13.333" width="30" height="6.667" fill="#171796"/><path d="M12 5.4h6v6.4c0 2.25-1.25 3.65-3 4.45-1.75-.8-3-2.2-3-4.45z" fill="#fff" stroke="#d1182b" stroke-width=".55"/><path d="M12.35 6h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1zm2.2 0h.9v1.1h-.9zm-3.3 1.1h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1zm-3.3 2.2h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1zm2.2 0h.9v1.1h-.9zm-3.3 1.1h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1z" fill="#d1182b"/></svg>',
     de: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="6.667" fill="#000"/><rect y="6.667" width="30" height="6.666" fill="#dd0000"/><rect y="13.333" width="30" height="6.667" fill="#ffce00"/></svg>',
@@ -169,6 +171,9 @@
     function updateDisplay() {
       let current = languageByValue(select.value);
       if (!languages.some(item => item.value === current.value)) current = languages[0];
+      const name = { en: 'Language', hr: 'Jezik', de: 'Sprache', it: 'Lingua', es: 'Idioma', fr: 'Langue' }[current.value];
+      button.setAttribute('aria-label', name + ' : ' + current.name);
+      options.setAttribute('aria-label', name);
       button.innerHTML = optionMarkup(current) + '<span class="ag-language-chevron" aria-hidden="true">▼</span>';
       items().forEach(optionButton => {
         const selected = optionButton.dataset.language === current.value;
